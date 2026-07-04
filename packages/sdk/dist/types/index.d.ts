@@ -1,0 +1,101 @@
+import { z } from 'zod';
+export type Chain = 'ethereum' | 'stellar' | 'solana';
+export declare const ChainSchema: z.ZodEnum<["ethereum", "stellar", "solana"]>;
+export type OrderStatus = 'PENDING' | 'LOCKED' | 'RESOLVER_LOCKED' | 'CLAIMED' | 'SETTLED' | 'REFUNDED' | 'FAILED';
+export declare const OrderStatusSchema: z.ZodEnum<["PENDING", "LOCKED", "RESOLVER_LOCKED", "CLAIMED", "SETTLED", "REFUNDED", "FAILED"]>;
+export interface SwapOrder {
+    id: string;
+    sender: string;
+    recipient: string;
+    sourceChain: Chain;
+    destChain: Chain;
+    sourceAsset: string;
+    destAsset: string;
+    amount: string;
+    destAmount: string;
+    hashlock: string;
+    secret?: string;
+    timelock: number;
+    status: OrderStatus;
+    txHashSource?: string;
+    txHashDest?: string;
+    txHashClaim?: string;
+    resolverAddress: string;
+    createdAt: number;
+}
+export declare const SwapOrderSchema: z.ZodObject<{
+    id: z.ZodString;
+    sender: z.ZodString;
+    recipient: z.ZodString;
+    sourceChain: z.ZodEnum<["ethereum", "stellar", "solana"]>;
+    destChain: z.ZodEnum<["ethereum", "stellar", "solana"]>;
+    sourceAsset: z.ZodString;
+    destAsset: z.ZodString;
+    amount: z.ZodString;
+    destAmount: z.ZodString;
+    hashlock: z.ZodString;
+    secret: z.ZodOptional<z.ZodString>;
+    timelock: z.ZodNumber;
+    status: z.ZodEnum<["PENDING", "LOCKED", "RESOLVER_LOCKED", "CLAIMED", "SETTLED", "REFUNDED", "FAILED"]>;
+    txHashSource: z.ZodOptional<z.ZodString>;
+    txHashDest: z.ZodOptional<z.ZodString>;
+    txHashClaim: z.ZodOptional<z.ZodString>;
+    resolverAddress: z.ZodString;
+    createdAt: z.ZodNumber;
+}, "strip", z.ZodTypeAny, {
+    id: string;
+    sender: string;
+    recipient: string;
+    sourceChain: "ethereum" | "stellar" | "solana";
+    destChain: "ethereum" | "stellar" | "solana";
+    sourceAsset: string;
+    destAsset: string;
+    amount: string;
+    destAmount: string;
+    hashlock: string;
+    timelock: number;
+    status: "PENDING" | "LOCKED" | "RESOLVER_LOCKED" | "CLAIMED" | "SETTLED" | "REFUNDED" | "FAILED";
+    resolverAddress: string;
+    createdAt: number;
+    secret?: string | undefined;
+    txHashSource?: string | undefined;
+    txHashDest?: string | undefined;
+    txHashClaim?: string | undefined;
+}, {
+    id: string;
+    sender: string;
+    recipient: string;
+    sourceChain: "ethereum" | "stellar" | "solana";
+    destChain: "ethereum" | "stellar" | "solana";
+    sourceAsset: string;
+    destAsset: string;
+    amount: string;
+    destAmount: string;
+    hashlock: string;
+    timelock: number;
+    status: "PENDING" | "LOCKED" | "RESOLVER_LOCKED" | "CLAIMED" | "SETTLED" | "REFUNDED" | "FAILED";
+    resolverAddress: string;
+    createdAt: number;
+    secret?: string | undefined;
+    txHashSource?: string | undefined;
+    txHashDest?: string | undefined;
+    txHashClaim?: string | undefined;
+}>;
+export interface Quote {
+    sourceChain: Chain;
+    destChain: Chain;
+    sourceAsset: string;
+    destAsset: string;
+    amount: string;
+    destAmount: string;
+    fee: string;
+    rate: string;
+    resolverAddress: string;
+    expiresAt: number;
+}
+export interface ResolverStaking {
+    resolverAddress: string;
+    stakeAmount: string;
+    activeSwapsCount: number;
+    isSlashed: boolean;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "astro-bridge-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AstroBridge - Non-custodial cross-chain atomic swap (Stellar, Ethereum, Solana)",
+  "scripts": {
+    "build:sdk": "pnpm --filter @astro-bridge/sdk build",
+    "build:config": "pnpm --filter @astro-bridge/config build",
+    "test:contracts": "pnpm --filter @astro-bridge/contracts test",
+    "test:soroban": "cd soroban && cargo test",
+    "test:sdk": "pnpm --filter @astro-bridge/sdk test",
+    "test:coordinator": "pnpm --filter @astro-bridge/coordinator test",
+    "dev:coordinator": "pnpm --filter @astro-bridge/coordinator dev",
+    "dev:relayer": "pnpm --filter @astro-bridge/relayer dev",
+    "dev:resolver": "pnpm --filter @astro-bridge/resolver dev",
+    "lint": "pnpm -r exec eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "typescript": "^5.2.0"
+  }
+}
